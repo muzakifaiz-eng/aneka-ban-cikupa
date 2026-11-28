@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   Search, ShoppingCart, User as UserIcon, Menu, X,
   LayoutDashboard, Package, Users as UsersIcon, Settings, LogOut,
-  ClipboardList, ChevronDown, Star,
+  ClipboardList, ChevronDown, Star, MessageCircle,
 } from "lucide-react";
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
@@ -352,6 +352,7 @@ function UserMenuContent({
 
 const customerItems = [
   { to: "/dashboard", label: "My Profile", icon: UserIcon },
+  { to: "/messages", label: "Pesan Admin", icon: MessageCircle },
   { to: "/orders", label: "My Orders", icon: ClipboardList },
   { to: "/cart", label: "Cart", icon: ShoppingCart },
   { to: "/my-reviews", label: "My Reviews", icon: Star },
@@ -360,6 +361,7 @@ const customerItems = [
 
 const adminItems = [
   { to: "/admin", label: "Dashboard Admin", icon: LayoutDashboard },
+  { to: "/admin/messages", label: "Pesan Masuk", icon: MessageCircle },
   { to: "/admin/products", label: "Product Management", icon: Package },
   { to: "/admin/orders", label: "Orders Management", icon: ShoppingCart },
   { to: "/admin/customers", label: "Customers", icon: UsersIcon },

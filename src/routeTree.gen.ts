@@ -18,6 +18,7 @@ import { Route as ProdukRouteImport } from './routes/produk'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/_admin/route'
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as ProdukIdRouteImport } from './routes/produk.$id'
 import { Route as AuthenticatedAdminAdminRouteImport } from './routes/_authenticated/_admin/admin'
@@ -26,6 +27,7 @@ import { Route as AuthenticatedOrdersIdRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedPaymentIdRouteImport } from './routes/_authenticated/payment.$id'
 import { Route as AuthenticatedAdminAdminIndexRouteImport } from './routes/_authenticated/_admin/admin.index'
 import { Route as AuthenticatedAdminAdminCustomersRouteImport } from './routes/_authenticated/_admin/admin.customers'
+import { Route as AuthenticatedAdminAdminMessagesRouteImport } from './routes/_authenticated/_admin/admin.messages'
 import { Route as AuthenticatedAdminAdminOrdersRouteImport } from './routes/_authenticated/_admin/admin.orders'
 import { Route as AuthenticatedAdminAdminPaymentsRouteImport } from './routes/_authenticated/_admin/admin.payments'
 import { Route as AuthenticatedAdminAdminProductsRouteImport } from './routes/_authenticated/_admin/admin.products'
@@ -76,6 +78,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -117,6 +124,12 @@ const AuthenticatedAdminAdminCustomersRoute =
   AuthenticatedAdminAdminCustomersRouteImport.update({
     id: '/customers',
     path: '/customers',
+    getParentRoute: () => AuthenticatedAdminAdminRoute,
+  } as any)
+const AuthenticatedAdminAdminMessagesRoute =
+  AuthenticatedAdminAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
     getParentRoute: () => AuthenticatedAdminAdminRoute,
   } as any)
 const AuthenticatedAdminAdminOrdersRoute =
@@ -164,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/produk': typeof ProdukRouteWithChildren
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/messages': typeof AuthenticatedMessagesRoute
   '/orders': typeof AuthenticatedOrdersRouteWithChildren
   '/produk/$id': typeof ProdukIdRoute
   '/admin': typeof AuthenticatedAdminAdminRouteWithChildren
@@ -171,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/payment/$id': typeof AuthenticatedPaymentIdRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
   '/admin/customers': typeof AuthenticatedAdminAdminCustomersRoute
+  '/admin/messages': typeof AuthenticatedAdminAdminMessagesRoute
   '/admin/orders': typeof AuthenticatedAdminAdminOrdersRoute
   '/admin/payments': typeof AuthenticatedAdminAdminPaymentsRoute
   '/admin/products': typeof AuthenticatedAdminAdminProductsRoute
@@ -187,11 +202,13 @@ export interface FileRoutesByTo {
   '/produk': typeof ProdukRouteWithChildren
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/messages': typeof AuthenticatedMessagesRoute
   '/produk/$id': typeof ProdukIdRoute
   '/orders/$id': typeof AuthenticatedOrdersIdRoute
   '/payment/$id': typeof AuthenticatedPaymentIdRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
   '/admin/customers': typeof AuthenticatedAdminAdminCustomersRoute
+  '/admin/messages': typeof AuthenticatedAdminAdminMessagesRoute
   '/admin/orders': typeof AuthenticatedAdminAdminOrdersRoute
   '/admin/payments': typeof AuthenticatedAdminAdminPaymentsRoute
   '/admin/products': typeof AuthenticatedAdminAdminProductsRoute
@@ -211,6 +228,7 @@ export interface FileRoutesById {
   '/_authenticated/_admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRouteWithChildren
   '/produk/$id': typeof ProdukIdRoute
   '/_authenticated/_admin/admin': typeof AuthenticatedAdminAdminRouteWithChildren
@@ -218,6 +236,7 @@ export interface FileRoutesById {
   '/_authenticated/payment/$id': typeof AuthenticatedPaymentIdRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
   '/_authenticated/_admin/admin/customers': typeof AuthenticatedAdminAdminCustomersRoute
+  '/_authenticated/_admin/admin/messages': typeof AuthenticatedAdminAdminMessagesRoute
   '/_authenticated/_admin/admin/orders': typeof AuthenticatedAdminAdminOrdersRoute
   '/_authenticated/_admin/admin/payments': typeof AuthenticatedAdminAdminPaymentsRoute
   '/_authenticated/_admin/admin/products': typeof AuthenticatedAdminAdminProductsRoute
@@ -236,6 +255,7 @@ export interface FileRouteTypes {
     | '/produk'
     | '/checkout'
     | '/dashboard'
+    | '/messages'
     | '/orders'
     | '/produk/$id'
     | '/admin'
@@ -243,6 +263,7 @@ export interface FileRouteTypes {
     | '/payment/$id'
     | '/orders/'
     | '/admin/customers'
+    | '/admin/messages'
     | '/admin/orders'
     | '/admin/payments'
     | '/admin/products'
@@ -259,11 +280,13 @@ export interface FileRouteTypes {
     | '/produk'
     | '/checkout'
     | '/dashboard'
+    | '/messages'
     | '/produk/$id'
     | '/orders/$id'
     | '/payment/$id'
     | '/orders'
     | '/admin/customers'
+    | '/admin/messages'
     | '/admin/orders'
     | '/admin/payments'
     | '/admin/products'
@@ -282,6 +305,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_admin'
     | '/_authenticated/checkout'
     | '/_authenticated/dashboard'
+    | '/_authenticated/messages'
     | '/_authenticated/orders'
     | '/produk/$id'
     | '/_authenticated/_admin/admin'
@@ -289,6 +313,7 @@ export interface FileRouteTypes {
     | '/_authenticated/payment/$id'
     | '/_authenticated/orders/'
     | '/_authenticated/_admin/admin/customers'
+    | '/_authenticated/_admin/admin/messages'
     | '/_authenticated/_admin/admin/orders'
     | '/_authenticated/_admin/admin/payments'
     | '/_authenticated/_admin/admin/products'
@@ -372,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/messages': {
+      id: '/_authenticated/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof AuthenticatedMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/orders': {
       id: '/_authenticated/orders'
       path: '/orders'
@@ -428,6 +460,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAdminCustomersRouteImport
       parentRoute: typeof AuthenticatedAdminAdminRoute
     }
+    '/_authenticated/_admin/admin/messages': {
+      id: '/_authenticated/_admin/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminAdminRoute
+    }
     '/_authenticated/_admin/admin/orders': {
       id: '/_authenticated/_admin/admin/orders'
       path: '/orders'
@@ -475,6 +514,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminAdminRouteChildren {
   AuthenticatedAdminAdminCustomersRoute: typeof AuthenticatedAdminAdminCustomersRoute
+  AuthenticatedAdminAdminMessagesRoute: typeof AuthenticatedAdminAdminMessagesRoute
   AuthenticatedAdminAdminOrdersRoute: typeof AuthenticatedAdminAdminOrdersRoute
   AuthenticatedAdminAdminPaymentsRoute: typeof AuthenticatedAdminAdminPaymentsRoute
   AuthenticatedAdminAdminProductsRoute: typeof AuthenticatedAdminAdminProductsRoute
@@ -488,6 +528,7 @@ const AuthenticatedAdminAdminRouteChildren: AuthenticatedAdminAdminRouteChildren
   {
     AuthenticatedAdminAdminCustomersRoute:
       AuthenticatedAdminAdminCustomersRoute,
+    AuthenticatedAdminAdminMessagesRoute: AuthenticatedAdminAdminMessagesRoute,
     AuthenticatedAdminAdminOrdersRoute: AuthenticatedAdminAdminOrdersRoute,
     AuthenticatedAdminAdminPaymentsRoute: AuthenticatedAdminAdminPaymentsRoute,
     AuthenticatedAdminAdminProductsRoute: AuthenticatedAdminAdminProductsRoute,
@@ -533,6 +574,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRouteWithChildren
   AuthenticatedPaymentIdRoute: typeof AuthenticatedPaymentIdRoute
 }
@@ -541,6 +583,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRouteWithChildren,
   AuthenticatedPaymentIdRoute: AuthenticatedPaymentIdRoute,
 }
