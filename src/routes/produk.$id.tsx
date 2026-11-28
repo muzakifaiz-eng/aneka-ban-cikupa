@@ -13,7 +13,7 @@ import { waLink as waHref, waMessages } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/produk/$id")({
   component: ProductDetail,
-  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error.message}</div>,
+  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error instanceof Error ? error.message : String(error)}</div>,
   notFoundComponent: () => <div className="p-8 text-center">Produk tidak ditemukan.</div>,
 });
 

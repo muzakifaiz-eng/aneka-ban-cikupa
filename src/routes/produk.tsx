@@ -21,7 +21,7 @@ export const Route = createFileRoute("/produk")({
     links: [{ rel: "canonical", href: "/produk" }],
   }),
   component: ProductsPublic,
-  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error.message}</div>,
+  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error instanceof Error ? error.message : String(error)}</div>,
   notFoundComponent: () => <div className="p-8 text-center">Halaman tidak ditemukan.</div>,
 });
 
