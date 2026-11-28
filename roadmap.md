@@ -1,2 +1,4 @@
-- [ ] Implement secure customer notifications, promotion preferences, automatic service updates, customer inbox, and admin promotion management.
-- [ ] Verify app build and available user flows; note that replies/scheduled delivery need systems that do not exist yet.
+- [ ] Stage 1: Add secure customer-to-admin messages, admin replies, inboxes, and navigation.
+- [ ] Stage 2: Add customer notifications, promotion preference, unread UI, and automatic order/payment/refund/message notices.
+- [ ] Stage 3: Add admin promotion creation, opted-in recipient targeting, banner upload, immediate delivery, and read metrics.
+- [ ] Typecheck and verify the customer/admin flows after each stage; scheduled delivery remains out of scope without a scheduler.
