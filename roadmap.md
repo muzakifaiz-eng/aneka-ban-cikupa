@@ -1,4 +1,4 @@
-- [x] Stage 1 implementation exists: secure customer/admin messages, inboxes, and navigation; verify types, build, and the real reply flow.
-- [ ] Stage 2: Add customer notifications, promotion preference, unread UI, and automatic order/payment/refund/message notices.
+- [x] Stage 1: Secure customer/admin messages, inboxes, navigation, and a real customer-to-admin reply verified.
+- [ ] Stage 2: Add categorized customer notifications with read markers and relevant links; automatically notify for new messages and order/payment/refund status changes; include promotion preference.
 - [ ] Stage 3: Add admin promotion creation, opted-in recipient targeting, banner upload, immediate delivery, and read metrics.
 - [ ] Typecheck and verify each stage; scheduled delivery remains out of scope without a scheduler.
