@@ -15,6 +15,13 @@
       "when": 1795828458918,
       "tag": "0001_merge_support_message_insert_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796000520556,
+      "tag": "0002_customer_notifications_service_events",
+      "breakpoints": true
     }
   ]
 }

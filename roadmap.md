@@ -1,4 +1,4 @@
 - [x] Stage 1: Secure customer/admin messages, inboxes, navigation, and a real customer-to-admin reply verified.
-- [ ] Stage 2: Add categorized customer notifications with read markers and relevant links; automatically notify for new messages and order/payment/refund status changes; include promotion preference.
-- [ ] Stage 3: Add admin promotion creation, opted-in recipient targeting, banner upload, immediate delivery, and read metrics.
-- [ ] Typecheck and verify each stage; scheduled delivery remains out of scope without a scheduler.
+- [ ] Stage 2: Add the customer notification center, header bell/unread count, read markers, relevant links, and database notifications for admin replies plus order/payment/refund changes; keep service alerts independent of promotion preference.
+- [ ] Stage 3: Add admin promotion creation and immediate, atomic delivery to all opted-in or selected opted-in customers; use the existing private banner bucket with recipient-scoped access and show sent/read counts.
+- [ ] Verify TypeScript, preview build, RLS/storage boundaries, and end-to-end flows after each stage; scheduled delivery remains out of scope without a scheduler.

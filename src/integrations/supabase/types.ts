@@ -14,6 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      notifications: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          read_at: string | null
+          recipient_id: string
+          target_url: string | null
+          title: string
+        }
+        Insert: {
+          body: string
+          category: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          recipient_id: string
+          target_url?: string | null
+          title: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          recipient_id?: string
+          target_url?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           created_at: string
@@ -259,6 +300,7 @@ export type Database = {
           email: string | null
           full_name: string | null
           id: string
+          promotions_opt_in: boolean
           updated_at: string
         }
         Insert: {
@@ -267,6 +309,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id: string
+          promotions_opt_in?: boolean
           updated_at?: string
         }
         Update: {
@@ -275,6 +318,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id?: string
+          promotions_opt_in?: boolean
           updated_at?: string
         }
         Relationships: []
@@ -479,6 +523,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      insert_customer_notification: {
+        Args: {
+          p_body: string
+          p_category: string
+          p_recipient_id: string
+          p_target_url: string
+          p_title: string
+        }
+        Returns: undefined
       }
     }
     Enums: {
